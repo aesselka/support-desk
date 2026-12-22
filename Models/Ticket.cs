@@ -4,7 +4,7 @@ public class Ticket
 {
     public int Id {get; set;}
     public string Title {get; set;}
-    public TicketStatus Status{get; set;} = TicketStatus.New;
+    public TicketStatus Status { get; private set; } = TicketStatus.New;
     public DateTime CreatedAt {get; set;} = DateTime.UtcNow;
 
     public int ClientId {get; set;}

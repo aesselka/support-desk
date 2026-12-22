@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SupportDesk.Data;
-using SupportDEsk.Dtocs;
-using SupportDesk.Model;
+using SupportDesk.Dtos;
+using SupportDesk.Models;
 namespace SupportDesk.Controllers;
 [ApiController]
 [Route("api/tickets")]
@@ -61,7 +61,7 @@ public class TicketsController(AppDbContext db) : ControllerBase
         await db.SaveChangesAsync();
         return new CommentResponse(comment.Id, comment.Text, comment.CreatedAt);
     }
-    
+
     [HttpPatch("{id}/status")]
     public async Task<IActionResult> ChangeStatus(int id, ChangeStatusRequest request)
     {
